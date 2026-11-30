@@ -22,12 +22,12 @@ func main() {
 	root := int(math.Sqrt(float64(sieveLength)))
 	for i := 2; i <= root; i++ {
 		for j := i * 2; j < sieveLength; j += i {
-			// fmt.Printf("elimintating %d\n", j)
-			// todo: consider benchmarking a read-write sequence vs blindly writing
+			// eliminate the possibility (primary work of the sieve algorithm)
 			sieve[j] = false
 		}
 	}
-	// check against a list of primes
+
+	// check against a known list of primes
 	result, err := check(sieve, checkFilePath)
 	if err != nil {
 		slog.Error("Failed to check sieve against primes list", "error", err)
