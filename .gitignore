@@ -4,3 +4,6 @@ primes_list.txt
 
 # don't version compiled binaries
 */main
+
+# don't version the learnxiny C learning file, it's just for reference
+c/learnc.c
